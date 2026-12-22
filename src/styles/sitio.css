@@ -36,16 +36,18 @@ p { margin: 0 0 1rem; } a { color: var(--azul); text-underline-offset: .18em; }
 .cabecera { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--linea); }
 .cabecera-fila { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
 .logo img { width: 92px; height: auto; }
-.cabecera nav { display: flex; align-items: center; gap: .2rem; }
+.cabecera nav { display: flex; align-items: center; gap: .2rem; margin-left: auto; }
 .cabecera nav a:not(.boton) { color: var(--tinta); text-decoration: none; font-weight: 600; padding: .6rem .8rem; border-radius: 8px; }
 .cabecera nav a:not(.boton):hover { background: var(--claro); }
 .cabecera nav a[aria-current] { box-shadow: inset 0 -3px var(--lima); border-radius: 0; }
 .cabecera nav a:not(.boton) .icono { display: none; }
 .cabecera nav .boton { margin-left: .6rem; }
+.idioma { order: 1; display: inline-flex; align-items: center; gap: .4rem; min-height: 46px; padding: .4rem .7rem; margin-left: .4rem; border-radius: 10px; color: var(--tinta); font-weight: 700; text-decoration: none; } .idioma:hover { background: var(--claro); text-decoration: underline; } .idioma span:last-child { display: none; }
+@media (max-width: 1260px) { .idioma span { display: none; } .idioma span:last-child { display: inline; } }
 .menu-boton { display: none; align-items: center; gap: .5rem; min-height: 46px; padding: .4rem .9rem; border: 2px solid var(--tinta); border-radius: 10px; background: #fff; color: var(--tinta); font: 700 1rem var(--texto); cursor: pointer; }
 .menu-boton .cerrar, .menu-boton[aria-expanded=true] .abrir { display: none; } .menu-boton[aria-expanded=true] .cerrar { display: block; }
-@media (max-width: 1040px) {
-  .cabecera-fila { min-height: 66px; } .logo img { width: 80px; } .menu-boton { display: flex; }
+@media (max-width: 1180px) {
+  .cabecera-fila { min-height: 66px; } .idioma { order: 0; margin-left: auto; margin-right: .5rem; } .logo img { width: 80px; } .menu-boton { display: flex; }
   .cabecera nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: #fff; padding: .4rem 1.25rem 1.4rem; border-bottom: 1px solid var(--linea); max-height: calc(100svh - 66px); overflow-y: auto; }
   .cabecera nav.abierto { display: flex; }
   .cabecera nav a:not(.boton) { display: flex; align-items: center; gap: .9rem; padding: .95rem .2rem; font-size: 1.15rem; border-bottom: 1px solid var(--linea); border-radius: 0; }

@@ -41,6 +41,14 @@ Sin `DATABASE_URL` el sitio se publica igual, pero las reservas, las reseñas y 
 | Iconos | `src/iconos` (se usan con `Icono.astro`) |
 | Cupo diario, fechas bloqueadas, enlaces de Tripadvisor y Google | Panel > Ajustes |
 
+## Versión en inglés
+
+El build crea `/en/` a partir de las páginas en español. Si cambias un texto en español, el build avisa con `Faltan N textos`: copia esas líneas en `src/i18n/en.json` con su traducción. Mientras tanto ese texto sale en español.
+
+- **Guías**: el texto en inglés está en `src/content/guias-en`, con el mismo nombre de archivo.
+- **Páginas nuevas**: añade su dirección en `src/i18n/rutas.mjs`.
+- **Mensajes de los formularios**: `t('español', 'inglés')` en `src/scripts`.
+
 ## Tripadvisor
 
 Con el enlace en *Ajustes* se muestra un acceso para opinar. Para mostrar la calificación en vivo, pide una clave de la Content API y define `TRIPADVISOR_API_KEY` y `TRIPADVISOR_LOCATION_ID`.

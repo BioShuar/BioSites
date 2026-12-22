@@ -17,6 +17,7 @@
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
     "astro": "^6.4.8",
+    "parse5": "^7.3.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {

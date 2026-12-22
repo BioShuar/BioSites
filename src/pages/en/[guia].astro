@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import PaginaGuia from '../../components/PaginaGuia.astro';
+import { guias } from '../../i18n/rutas.mjs';
+export async function getStaticPaths() {
+  const t = (await getCollection('guiasEn')).sort((a, b) => a.data.orden - b.data.orden);
+  return t.map((g) => ({ params: { guia: guias[g.id as 'guayusa'] }, props: { g, otras: t.filter((x) => x.id !== g.id).slice(0, 5) } }));
+}
+---
+<PaginaGuia {...Astro.props} en />

@@ -42,5 +42,5 @@ createServer(async (req, res) => {
     const b = await readFile(ruta); const r = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range ?? '');
     if (r && Number(r[1]) < b.length) { const i = Number(r[1]), f = Math.min(b.length - 1, r[2] ? Number(r[2]) : b.length - 1); res.writeHead(206, { ...cab, 'content-type': TIPOS[extname(ruta)] ?? 'application/octet-stream', 'accept-ranges': 'bytes', 'content-range': `bytes ${i}-${f}/${b.length}` }); return res.end(b.subarray(i, f + 1)); }
     res.writeHead(200, { ...cab, 'content-type': TIPOS[extname(ruta)] ?? 'application/octet-stream' }); res.end(b);
-  } catch { res.writeHead(404, { ...cab, 'content-type': TIPOS['.html'] }); res.end(await readFile(join(raiz, 'dist/404.html')).catch(() => '404')); }
+  } catch { res.writeHead(404, { ...cab, 'content-type': TIPOS['.html'] }); res.end(await readFile(join(raiz, url.pathname.startsWith('/en/') ? 'dist/en/404.html' : 'dist/404.html')).catch(() => '404')); }
 }).listen(puerto, '127.0.0.1', () => console.log(`BioShuar local: http://localhost:${puerto}`));
