@@ -1,0 +1,13 @@
+---
+// Programa con una foto por momento. Lleva número solo cuando el orden importa.
+import { Image } from 'astro:assets';
+import { foto, type Experiencia } from '../data/sitio';
+interface Props { e: Experiencia; numeros?: boolean; corto?: boolean }
+const { e, numeros = true, corto = false } = Astro.props;
+---
+<ol class="pasos-foto desliza" style={`--n:${e.programa.length}`}>
+  {e.programa.map(([t, d], i) => { const [f, p, a] = e.momentos[i]; return (
+    <li><span class="foto"><Image src={foto(f)} alt={a} widths={[240, 480, 720]} sizes="(max-width: 640px) 130px, (max-width: 980px) 46vw, 300px" style={`object-position:${p}`} /></span>
+      <div><h3>{numeros && <b>{i + 1}</b>}{t}</h3><p>{corto ? e.breve[i] : d}</p></div></li>
+  ); })}
+</ol>

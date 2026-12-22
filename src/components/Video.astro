@@ -1,0 +1,14 @@
+---
+// Portada de un video de TikTok. El reproductor se carga solo al pulsar.
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import { foto } from '../data/sitio';
+import { portada } from '../data/videos';
+interface Props { id: string; titulo: string; imagen?: string; vistas?: string }
+const { id, titulo, imagen = 'sonrisa', vistas } = Astro.props;
+---
+<button class="video" type="button" data-video={id} data-titulo={titulo} aria-label={`Ver el video: ${titulo}`}>
+  <Image src={portada(id) ?? foto(imagen)} alt="" widths={[300, 560]} sizes="280px" />
+  {vistas ? <span class="vistas"><Icono n="eye" t={18} />{vistas}</span> : <span class="vistas"><Icono n="tiktok" t={16} />Ver en TikTok</span>}
+  <span class="play"><Icono n="play" t={22} /></span>
+</button>

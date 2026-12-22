@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Personas from '../components/Personas.astro';
+import { experiencias, foto, precio, wa } from '../data/sitio';
+const lista = experiencias.filter((e) => e.precio != null);
+---
+<Base titulo="Reservar visita en Gualaquiza | BioShuar" descripcion="Reserva el Tour Tarimiat o el camping cultural en Gualaquiza. Mira las fechas con cupo y te confirmamos por WhatsApp, sin pagar en esta página." migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Reservar', ruta: '/reservar/' }]}>
+  <div class="ancho" id="zona-reserva">
+    <div style="padding-top:.6rem"><h1>Reserva tu visita</h1><p class="entrada" style="margin-top:1rem">Envía tu solicitud y te confirmamos por WhatsApp. En esta página no se paga nada.</p></div>
+    <form class="reserva" id="form-reserva" novalidate>
+      <div>
+        <fieldset><legend><b>1</b>¿Qué quieres vivir?</legend>
+          <div class="opciones">
+            {lista.map((e, i) => <label class="opcion"><input type="radio" name="experiencia" value={e.id} checked={i === 0} data-nombre={e.nombre} data-precio={e.precio} data-ninos={e.precioNinos} data-agenda={e.agenda ? 1 : undefined} /><Image src={foto(e.foto)} alt="" width={208} height={208} style={`object-position:${e.posicion}`} /><span><b>{e.nombre}</b><small>{precio(e.precio)} por persona</small><small>{e.duracion}</small>{e.agenda && <small>Solo en fechas de agenda</small>}</span></label>)}
+          </div>
+          <p style="margin-top:1rem">¿Vienes con un colegio o universidad? <a href="/experiencias/rutas-academicas/#solicitud">Pide una propuesta</a>.</p>
+        </fieldset>
+        <fieldset><legend><b>2</b>¿Cuándo?</legend>
+          <div id="zona-agenda" hidden></div>
+          <div class="calendario" id="zona-calendario">
+            <div class="cal-cab"><button type="button" id="mes-antes" aria-label="Mes anterior"><Icono n="chevron-left" /></button><span id="mes" aria-live="polite"></span><button type="button" id="mes-despues" aria-label="Mes siguiente"><Icono n="chevron-right" /></button></div>
+            <div class="cal-dias" id="dias"></div>
+          </div>
+          <p id="cupos" role="status" style="margin:.8rem 0 0"></p>
+          <p class="error" data-error="fecha" hidden></p>
+        </fieldset>
+        <fieldset><legend><b>3</b>¿Cuántos adultos y cuántos niños?</legend>
+          <Personas />
+        </fieldset>
+        <fieldset><legend><b>4</b>Tus datos</legend>
+          <div class="campos">
+            <div class="campo"><label for="nombre">Nombre y apellido</label><input id="nombre" name="nombre" autocomplete="name" maxlength="120" /><p class="error" data-error="nombre" hidden></p></div>
+            <div class="campo"><label for="telefono">WhatsApp</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30" placeholder="099 123 4567" /><p class="error" data-error="telefono" hidden></p></div>
+            <div class="campo"><label for="correo">Correo <span class="opcional">(opcional)</span></label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="160" /><p class="error" data-error="correo" hidden></p></div>
+            <div class="campo"><label for="procedencia">¿Desde dónde vienes? <span class="opcional">(opcional)</span></label><input id="procedencia" name="procedencia" maxlength="120" placeholder="Ciudad o país" /></div>
+          </div>
+          <div class="campo"><label for="mensaje">Mensaje <span class="opcional">(opcional)</span></label><textarea id="mensaje" name="mensaje" maxlength="1000" placeholder="Alergias, movilidad, hora de llegada"></textarea><p class="error" data-error="mensaje" hidden></p></div>
+          <div class="trampa" aria-hidden="true"><label>No llenar<input name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="casilla"><input type="checkbox" name="acepta" /><span>Autorizo a BioShuar a usar estos datos para gestionar mi visita. <a href="/privacidad/">Ver privacidad</a></span></label>
+          <p class="error" data-error="acepta" hidden></p>
+        </fieldset>
+      </div>
+      <aside class="resumen" aria-label="Resumen de la reserva">
+        <h2>Tu visita</h2>
+        <dl><div><dt><Icono n="compass" t={20} />Experiencia</dt><dd id="r-exp"></dd></div><div><dt><Icono n="calendar-days" t={20} />Fecha</dt><dd id="r-fecha">Elige un día</dd></div><div><dt><Icono n="user-round" t={20} />Adultos</dt><dd id="r-adu"></dd></div><div><dt><Icono n="baby" t={20} />Niños</dt><dd id="r-nin"></dd></div><div class="total"><dt>Total estimado</dt><dd id="r-total"></dd></div></dl>
+        <button class="boton" type="submit">Solicitar reserva</button>
+        <p class="error" id="error-general" role="alert" hidden></p>
+        <p>Pagas al visitarnos o según lo acordemos por WhatsApp.</p>
+      </aside>
+    </form>
+    <template id="sin-fechas"><p>Todavía no hay una fecha de camping abierta. <a href={wa('Hola BioShuar, avísenme cuando abran la próxima fecha del camping cultural Kintia.')} data-evento="whatsapp" rel="noopener">Pide que te avisemos por WhatsApp</a> o elige el Tour Tarimiat, que puedes reservar casi cualquier día.</p></template>
+  </div>
+  <section class="ancho listo" id="listo" tabindex="-1" hidden>
+    <Icono n="calendar-check" t={64} />
+    <h2>Recibimos tu solicitud</h2>
+    <p class="codigo" id="l-codigo"></p>
+    <p class="entrada" id="l-detalle"></p>
+    <p>Para agilizar la confirmación, envíanos el código por WhatsApp.</p>
+    <div class="acciones"><a class="boton wa" id="l-wa" data-evento="whatsapp" rel="noopener"><Icono n="whatsapp" t={22} />Enviar por WhatsApp</a><a class="boton boton-linea" href="/como-llegar-a-gualaquiza/">Cómo llegar</a></div>
+  </section>
+  <script src="../scripts/reservar.js"></script>
+</Base>

@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { experiencias, foto } from '../data/sitio';
+---
+<Base titulo="Reseñas de visitantes | BioShuar, Gualaquiza" descripcion="Opiniones de quienes visitaron BioShuar en Gualaquiza. Cuéntanos cómo fue tu experiencia con la cultura shuar." migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Reseñas', ruta: '/resenas/' }]}>
+  <div class="ancho" style="padding-block:.6rem 5rem">
+    <h1>Lo que cuentan quienes vinieron</h1>
+    <div class="dos arriba" style="margin-top:2.5rem">
+      <section aria-label="Opiniones publicadas">
+        <div id="media" hidden><p class="media" id="m-num"></p><p id="m-txt"></p></div>
+        <div id="tripadvisor" class="tripadvisor" hidden></div>
+        <p id="externos" hidden></p>
+        <div id="lista"><p class="entrada" style="opacity:.6">Un momento…</p></div>
+      </section>
+      <section class="caja-form">
+        <h2>¿Ya nos visitaste? Cuéntalo</h2>
+        <form id="form-resena" novalidate>
+          <fieldset style="margin-bottom:1.2rem"><legend class="etiqueta" style="font-size:1.0625rem;margin-bottom:.35rem">Tu calificación</legend>
+            <div class="puntos">{[5, 4, 3, 2, 1].map((n) => <><input type="radio" name="puntuacion" id={`p${n}`} value={n} /><label for={`p${n}`} aria-label={`${n} de 5`}>★</label></>)}</div>
+            <p class="error" data-error="puntuacion" hidden></p></fieldset>
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" maxlength="80" autocomplete="name" /><p class="error" data-error="nombre" hidden></p></div>
+          <div class="campo"><label for="procedencia">Ciudad o país <span class="opcional">(opcional)</span></label><input id="procedencia" name="procedencia" maxlength="80" /></div>
+          <div class="campo"><label for="experiencia">¿Qué hiciste?</label><select id="experiencia" name="experiencia"><option value="">Elige una experiencia</option>{experiencias.map((e) => <option value={e.id}>{e.nombre}</option>)}</select></div>
+          <div class="campo"><label for="texto">Tu reseña</label><textarea id="texto" name="texto" maxlength="1500"></textarea><p class="error" data-error="texto" hidden></p></div>
+          <div class="trampa" aria-hidden="true"><label>No llenar<input name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
+          <label class="casilla"><input type="checkbox" name="acepta" /><span>Autorizo publicar mi nombre y esta reseña. <a href="/privacidad/">Ver privacidad</a></span></label><p class="error" data-error="acepta" hidden></p>
+          <button class="boton" style="margin-top:1.2rem">Enviar reseña</button><p id="r-estado" role="status" style="margin-top:1rem"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+  <template id="sin-resenas"><span class="marco" style="aspect-ratio:4/3"><Image src={foto('sonrisa')} alt="Mujer shuar sonríe, vestida de rojo con pulseras tejidas de colores" widths={[480, 900]} sizes="(max-width: 820px) 92vw, 560px" style="object-position:50% 28%" /></span><p class="entrada" style="margin-top:1.4rem">Estamos estrenando este espacio. Si ya nos visitaste, tu reseña puede ser la primera.</p></template>
+  <script type="application/json" id="nombres" is:inline set:html={JSON.stringify(Object.fromEntries(experiencias.map((e) => [e.id, e.nombre])))} />
+  <script src="../scripts/resenas.js"></script>
+</Base>

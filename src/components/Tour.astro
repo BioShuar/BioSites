@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import { foto, precio, type Experiencia } from '../data/sitio';
+interface Props { e: Experiencia; transicion?: boolean }
+const { e, transicion = true } = Astro.props;
+const v = { tarimiat: ['rojo', 'Ver el tour'], kintia: ['azul', 'Ver el camping'], academica: ['hoja', 'Ver las rutas'] }[e.id]!;
+---
+<a class={`tour ${v[0]}`} href={`/experiencias/${e.slug}/`}>
+  <span class="tour-foto" style={transicion && `view-transition-name:foto-${e.id}`}><Image src={foto(e.foto)} alt={e.alt} widths={[420, 760, 1100]} sizes="(max-width: 700px) 95vw, 410px" style={`object-position:${e.posicion}`} /></span>
+  <span class="tour-texto">
+    <h3>{e.nombre}</h3>
+    <p>{e.lema}</p>
+    <ul class="tour-datos">
+      <li><Icono n="wallet" t={22} />{e.precio == null ? 'Precio según el grupo' : `${precio(e.precio)} por persona`}</li>
+      <li><Icono n="clock" t={22} />{e.duracion}</li>
+      <li><Icono n="calendar-check" t={22} />{e.cuando}</li>
+    </ul>
+    <span class="boton">{v[1]}</span>
+  </span>
+</a>

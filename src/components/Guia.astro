@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import { foto } from '../data/sitio';
+const { g } = Astro.props;
+---
+<a class="guia" href={`/${g.id}/`}>
+  <span class="marco"><Image src={foto(g.data.foto)} alt="" widths={[400, 640, 900]} sizes="(max-width: 640px) 90vw, 400px" style="object-position:50% 25%" /></span>
+  <h3>{g.data.titulo}</h3>
+  <p>{g.data.resumen}</p>
+</a>

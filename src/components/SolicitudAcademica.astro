@@ -1,0 +1,29 @@
+---
+import Icono from './Icono.astro';
+import Personas from './Personas.astro';
+---
+<section class="niebla bloque" id="solicitud">
+  <div class="ancho dos arriba">
+    <div><h2>Cuéntanos de tu grupo</h2><p class="entrada" style="margin-top:1.2rem">Con estos datos preparamos una propuesta de programa y precio. Enviar la solicitud no te compromete.</p>
+      <ul class="con-iconos" style="grid-template-columns:1fr"><li><Icono n="whatsapp" t={28} />Te respondemos por WhatsApp</li><li><Icono n="book-open" t={28} />El programa se arma según la materia</li><li><Icono n="users" t={28} />Adultos y menores de edad se organizan por separado</li></ul></div>
+    <form id="form-academica" novalidate>
+      <div class="campo"><label for="a-inst">Institución y ciudad</label><input id="a-inst" name="procedencia" maxlength="120" autocomplete="organization" /><p class="error" data-error="procedencia" hidden></p></div>
+      <div class="campos">
+        <div class="campo"><label for="a-nivel">Nivel</label><select id="a-nivel" name="nivel"><option>Universidad</option><option>Instituto</option><option>Colegio</option><option>Escuela</option><option>Otro grupo</option></select></div>
+        <div class="campo"><label for="a-materia">Carrera o materia <span class="opcional">(opcional)</span></label><input id="a-materia" name="materia" maxlength="120" /></div>
+      </div>
+      <p class="etiqueta">¿Cuántas personas vienen?</p>
+      <div style="margin-bottom:1.4rem"><Personas adultos={20} notaAdultos="Universitarios, docentes y acompañantes" etiquetaNinos="Niños y adolescentes" edades="rango" /></div>
+      <div class="campos">
+        <div class="campo"><label for="a-fecha">Fecha tentativa</label><input id="a-fecha" name="fecha" type="date" /><p class="error" data-error="fecha" hidden></p></div>
+        <div class="campo"><label for="a-tel">WhatsApp</label><input id="a-tel" name="telefono" type="tel" maxlength="30" autocomplete="tel" placeholder="099 123 4567" /><p class="error" data-error="telefono" hidden></p></div>
+      </div>
+      <div class="campo"><label for="a-nombre">Tu nombre</label><input id="a-nombre" name="nombre" maxlength="120" autocomplete="name" /><p class="error" data-error="nombre" hidden></p></div>
+      <div class="campo"><label for="a-obj">¿Qué quieren aprender? <span class="opcional">(opcional)</span></label><textarea id="a-obj" name="objetivo" maxlength="700"></textarea></div>
+      <div class="trampa" aria-hidden="true"><label>No llenar<input name="sitio_web" tabindex="-1" autocomplete="off" /></label></div>
+      <label class="casilla"><input type="checkbox" name="acepta" /><span>Autorizo a BioShuar a usar estos datos para preparar la propuesta. <a href="/privacidad/">Ver privacidad</a></span></label><p class="error" data-error="acepta" hidden></p>
+      <button class="boton" type="submit" style="margin-top:1.3rem"><Icono n="graduation-cap" t={22} />Pedir propuesta</button><p class="error" id="a-general" role="alert" hidden></p>
+    </form>
+  </div>
+</section>
+<script src="../scripts/academica.js"></script>

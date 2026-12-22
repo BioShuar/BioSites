@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Interno from '../layouts/Interno.astro';
+import logo from '../assets/logo-blanco.png';
+import Icono from '../components/Icono.astro';
+import { experiencias } from '../data/sitio';
+---
+<Interno titulo="Panel | BioShuar">
+  <div class="panel">
+    <header class="barra">
+      <a href="/" aria-label="Ver el sitio"><Image src={logo} alt="BioShuar" width={84} densities={[1, 2]} loading="eager" /></a>
+      <nav id="nav" aria-label="Panel">
+        <a href="#resumen"><Icono n="compass" t={20} />Resumen</a><a href="#reservas"><Icono n="calendar-check" t={20} />Reservas <b class="cuenta" id="c-reservas" hidden></b></a><a href="#agenda"><Icono n="tent" t={20} />Agenda</a><a href="#visitas"><Icono n="users" t={20} />Visitas</a><a href="#resenas"><Icono n="star" t={20} />Reseñas <b class="cuenta" id="c-resenas" hidden></b></a><a href="#ajustes"><Icono n="shield-check" t={20} />Ajustes</a>
+      </nav>
+      <div class="quien"><span id="quien"></span><button class="b" id="salir" type="button">Salir</button></div>
+    </header>
+    <main id="vista" tabindex="-1"><p>Cargando…</p></main>
+    <div id="aviso" role="status"></div>
+    <dialog id="dialogo"></dialog>
+  </div>
+  <script type="application/json" id="exp" is:inline set:html={JSON.stringify(experiencias.map(({ id, nombre, precio, precioNinos, agenda }) => ({ id, nombre, precio, precioNinos, agenda })))} />
+  <script src="../scripts/panel.js"></script>
+</Interno>

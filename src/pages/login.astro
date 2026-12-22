@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import Interno from '../layouts/Interno.astro';
+import logo from '../assets/logo.png';
+---
+<Interno titulo="Acceso del equipo | BioShuar">
+  <main class="acceso">
+    <form id="login" novalidate>
+      <Image src={logo} alt="BioShuar" width={130} densities={[1, 2]} loading="eager" />
+      <h1>Acceso del equipo</h1>
+      <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="username" required /></div>
+      <div class="campo"><label for="clave">Clave</label><input id="clave" name="clave" type="password" autocomplete="current-password" required /></div>
+      <button class="b principal">Entrar</button>
+      <p class="fallo" id="fallo" role="alert"></p>
+      <p><a href="/">Volver al sitio</a></p>
+    </form>
+  </main>
+  <script src="../scripts/login.js"></script>
+</Interno>

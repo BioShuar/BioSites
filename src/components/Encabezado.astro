@@ -1,0 +1,13 @@
+---
+// Título sobre color sólido y foto al lado. Todo visible desde el primer momento.
+import { Image } from 'astro:assets';
+import { foto } from '../data/sitio';
+interface Props { imagen: string; alt: string; posicion?: string; titulo: string; color?: 'lima' | 'hoja' | 'azul' | 'rojo'; transicion?: string }
+const { imagen, alt, posicion = '50% 50%', titulo, color = 'lima', transicion } = Astro.props;
+---
+<section class={`partido pagina ${color}`}>
+  <div class="partido-texto"><h1>{titulo}</h1><slot /></div>
+  <div class="partido-foto" style={transicion && `view-transition-name:${transicion}`}>
+    <Image src={foto(imagen)} alt={alt} widths={[640, 960, 1400, 2000]} sizes="(max-width: 820px) 100vw, 50vw" loading="eager" fetchpriority="high" style={`object-position:${posicion}`} />
+  </div>
+</section>

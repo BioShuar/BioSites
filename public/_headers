@@ -1,0 +1,13 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.tripadvisor.com https://static.tacdn.com; font-src 'self'; connect-src 'self'; frame-src https://www.tiktok.com https://www.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/login/*
+  X-Robots-Tag: noindex, nofollow
+/panel/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

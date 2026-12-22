@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Encabezado from '../../components/Encabezado.astro';
+import Tour from '../../components/Tour.astro';
+import Agenda from '../../components/Agenda.astro';
+import Icono from '../../components/Icono.astro';
+import Pasos from '../../components/Pasos.astro';
+import SolicitudAcademica from '../../components/SolicitudAcademica.astro';
+import { experiencias, foto, precio, sitio, wa } from '../../data/sitio';
+export const getStaticPaths = () => experiencias.map((e) => ({ params: { slug: e.slug }, props: { e } }));
+const { e } = Astro.props;
+const msj = `Hola BioShuar, quiero información sobre: ${e.nombre}.`;
+const otras = experiencias.filter((x) => x.id !== e.id);
+const galeria: Record<string, [string, string, string][]> = {
+  tarimiat: [['pintura', '50% 20%', 'Mujer shuar con pintura facial roja y collar de mullos'], ['chicha', '40% 20%', 'Mujer shuar trabaja con un mazo de madera sobre una olla de barro'], ['brasas', '60% 50%', 'Ayampacos y carne asándose sobre las brasas'], ['cuenco', '50% 22%', 'Mujer shuar sostiene un cuenco tradicional']],
+  kintia: [['dosel', '50% 40%', 'Palmas altas y cielo azul vistos desde la selva'], ['mira', '50% 40%', 'Mujer shuar con vestido azul mira hacia arriba y sonríe'], ['brasas', '60% 50%', 'Ayampacos y carne asándose sobre las brasas'], ['bosque', '50% 30%', 'Mujer shuar sirve de una vasija de barro en el bosque']],
+  academica: [['huerta', '66% 50%', 'Mujer shuar entre las hojas grandes de la huerta'], ['recolecta', '55% 50%', 'Manos que recogen semillas en un cuenco'], ['chicha', '40% 20%', 'Mujer shuar trabaja con un mazo de madera sobre una olla de barro'], ['guardian', '50% 15%', 'Hombre shuar con corona de plumas junto a un árbol']],
+};
+const ico = (x: string) => ([[/carpa/i, 'tent'], [/almuerzo|desayuno/i, 'utensils'], [/pintura/i, 'paintbrush'], [/foto|cámara/i, 'camera'], [/guía/i, 'users'], [/docente/i, 'message-circle'], [/programa/i, 'book-open'], [/agua/i, 'droplets'], [/ropa/i, 'backpack'], [/botas|calzado/i, 'footprints'], [/repelente/i, 'shield-check'], [/linterna/i, 'flame'], [/libreta/i, 'book-open']] as [RegExp, string][]).find(([r]) => r.test(x))?.[1] ?? 'check';
+const datos = [{
+  '@context': 'https://schema.org', '@type': 'TouristTrip', name: e.nombre, description: e.descripcion, url: new URL(Astro.url.pathname, Astro.site).href,
+  provider: { '@type': 'LocalBusiness', '@id': new URL('/#bioshuar', Astro.site).href, name: 'BioShuar', telephone: sitio.telefono, address: { '@type': 'PostalAddress', addressLocality: 'Gualaquiza', addressRegion: 'Morona Santiago', addressCountry: 'EC' } },
+  itinerary: { '@type': 'ItemList', itemListElement: e.programa.map(([t, d], i) => ({ '@type': 'ListItem', position: i + 1, name: t, description: d })) },
+  ...(e.precio != null ? { offers: { '@type': 'Offer', price: e.precio, priceCurrency: 'USD', url: new URL(`/reservar/?experiencia=${e.id}`, Astro.site).href } } : {}),
+}];
+const color = ({ tarimiat: 'rojo', kintia: 'azul', academica: 'hoja' } as const)[e.id as 'tarimiat'];
+const ficha = [['wallet', e.precio == null ? 'A medida' : `${precio(e.precio)} por persona`, 'Precio'], ['clock', e.duracion, 'Duración'], ['calendar-check', e.cuando, 'Cuándo'], ['map-pin', 'Bomboiza', 'Gualaquiza, Ecuador']];
+---
+<Base titulo={e.titulo} descripcion={e.descripcion} datos={datos} mensajeWa={msj} migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Experiencias', ruta: '/experiencias/' }, { nombre: e.nombre, ruta: `/experiencias/${e.slug}/` }]}>
+  <Encabezado imagen={e.portada} alt={e.portadaAlt} posicion={e.portadaPosicion} titulo={e.nombre} color={color} transicion={`foto-${e.id}`}>
+    <p class="entrada">{e.intro}</p>
+    <div class="acciones">
+      {e.id === 'academica' ? <a class="boton" href="#solicitud"><Icono n="graduation-cap" t={22} />Pedir una propuesta</a> : e.agenda ? <a class="boton" href="#fechas"><Icono n="calendar-days" t={22} />Ver próximas fechas</a> : <a class="boton" href={`/reservar/?experiencia=${e.id}`}><Icono n="calendar-check" t={22} />Reservar</a>}
+      <a class="boton boton-linea" href={wa(msj)} data-evento="whatsapp" rel="noopener"><Icono n="whatsapp" t={22} />Preguntar</a>
+    </div>
+  </Encabezado>
+  <section class="datos" aria-label="Datos de la visita"><ul class="ancho">{ficha.map(([i, t, d]) => <li><Icono n={i} t={34} /><span><b>{t}</b><small>{d}</small></span></li>)}</ul></section>
+
+  {e.agenda && <section class="ancho bloque" id="fechas" style="padding-bottom:0"><h2 style="margin-bottom:1.6rem">Próximas fechas</h2><div style="max-width:760px"><Agenda /></div></section>}
+
+  <section class="ancho bloque">
+    <div class="cabeza"><h2>{e.id === 'academica' ? 'Lo que pueden aprender' : 'El programa, paso a paso'}</h2><p class="entrada">{e.id === 'academica' ? 'Elige una línea o combina varias. El programa final se acuerda con la persona docente.' : 'El orden puede cambiar según el clima y el grupo.'}</p></div>
+    <Pasos e={e} numeros={e.id !== 'academica'} />
+  </section>
+
+  <section class="niebla bloque"><div class="ancho dos arriba">
+    <div><h2>Incluye</h2><ul class="con-iconos">{e.incluye.map((x) => <li><Icono n={ico(x)} t={30} />{x}</li>)}</ul></div>
+    <div><h2>Qué llevar</h2><ul class="con-iconos">{e.llevar.map((x) => <li><Icono n={ico(x)} t={30} />{x}</li>)}</ul></div>
+  </div></section>
+
+  <section class="ancho bloque"><div class="mosaico">{galeria[e.id].map(([f, p, a]) => <span class="marco"><Image src={foto(f)} alt={a} widths={[360, 640, 900]} sizes="(max-width: 820px) 46vw, 300px" style={`object-position:${p}`} /></span>)}</div></section>
+
+  {e.id === 'academica' && <SolicitudAcademica />}
+
+  <section class="ancho bloque dos arriba" style="padding-top:clamp(3.5rem,7vw,6.5rem)">
+    <h2>Antes de reservar</h2>
+    <div>{e.preguntas.map(([p, r]) => <details><summary>{p}</summary><p>{r}</p></details>)}</div>
+  </section>
+
+  <section class="ancho" style="padding-bottom:clamp(3.5rem,7vw,6.5rem)"><h2 style="margin-bottom:2rem">También en BioShuar</h2><div class="tours">{otras.map((x) => <Tour e={x} />)}</div></section>
+</Base>

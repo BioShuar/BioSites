@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { sitio, wa } from '../data/sitio';
+---
+<Base titulo="Privacidad | BioShuar" descripcion="Qué datos pedimos al reservar o dejar una reseña, para qué los usamos y cómo pedir que los borremos." migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Privacidad', ruta: '/privacidad/' }]}>
+  <div class="ancho prosa" style="max-width:68ch;padding-block:1.6rem 5rem">
+    <h1>Privacidad</h1>
+    <h2>Qué datos pedimos</h2>
+    <p><strong>Al reservar:</strong> nombre, WhatsApp, fecha y número de personas. El correo, tu procedencia y el mensaje son opcionales.</p>
+    <p><strong>Al dejar una reseña:</strong> nombre, calificación y texto. Tu procedencia es opcional.</p>
+    <p><strong>Al visitarnos:</strong> llevamos un registro de visitas con nombre, procedencia y número de personas.</p>
+    <h2>Para qué los usamos</h2>
+    <p>Para confirmar y organizar tu visita, publicar las reseñas que autorizas y saber de dónde nos visitan. No vendemos tus datos. Solo los ve el equipo de BioShuar y los proveedores que alojan este sitio.</p>
+    <h2>Medición del sitio</h2>
+    <p>Contamos páginas vistas y de qué red llegan las visitas, en totales por día. No usamos cookies de seguimiento ni guardamos tu dirección IP con esas estadísticas. Tu navegador recuerda el origen de la visita solo hasta que cierras la pestaña.</p>
+    <h2>Contenido de terceros</h2>
+    <p>Los videos de TikTok se cargan solo cuando los reproduces. El mapa es de Google. Al usarlos se aplican las políticas de esas empresas.</p>
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir ver, corregir o eliminar tus datos, o retirar tu autorización, según la Ley Orgánica de Protección de Datos Personales de Ecuador. Escríbenos por <a href={wa('Hola BioShuar, quiero hacer una consulta sobre mis datos personales.')}>WhatsApp al {sitio.telefonoVisible}</a>.</p>
+    <p>Actualizado el 22 de diciembre de 2026.</p>
+  </div>
+</Base>

@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Video from '../components/Video.astro';
+import Valle from '../components/Valle.astro';
+import Guia from '../components/Guia.astro';
+import Icono from '../components/Icono.astro';
+import { foto } from '../data/sitio';
+const todas = await getCollection('guias');
+const guias = ['que-hacer-en-gualaquiza', 'atractivos-turisticos-de-gualaquiza', 'cascadas-en-gualaquiza', 'como-llegar-a-gualaquiza', 'quienes-son-los-shuar', 'comida-tipica-shuar'].map((id) => todas.find((g) => g.id === id)!);
+const seres = [
+  ['mountain', 'Arútam', 'Las cascadas', 'La fuerza espiritual de los antepasados. Se busca en lugares como las cascadas.'],
+  ['sprout', 'Nunkui', 'La huerta', 'Da fertilidad a la tierra y enseñó a cultivar.'],
+  ['waves', 'Tsunki', 'El agua', 'Ser del agua y de la salud.'],
+  ['hand-heart', 'Shakaim', 'El trabajo', 'Da fuerza y habilidad para trabajar.'],
+  ['sun', 'Etsa', 'El bien', 'Representa el bien, en lucha constante con Iwia.'],
+];
+const hitos = [
+  ['Febrero de 2023', 'Una nueva propuesta para el cantón', 'El Municipio de Gualaquiza presenta a BioShuar como una nueva alternativa de turismo cultural.', 'https://gadgualaquiza.gob.ec/x2/biosuar/', 'GAD Municipal de Gualaquiza'],
+  ['Noviembre de 2024', 'Un puente con la cultura shuar', 'La prensa amazónica cuenta nuestro trabajo de turismo comunitario en Morona Santiago.', 'https://www.eloriente.com/articulo/bioshuar-una-nueva-propuesta-de-turismo-comunitario-en-morona-santiago/47933', 'El Oriente'],
+  ['Diciembre de 2024', 'Gualaquiza, Pueblo Mágico', 'El Ministerio de Turismo entrega la declaratoria «Gualaquiza: Aventura y Tradiciones en la Selva Mágica». La cultura shuar es parte de su oferta.', 'https://www.eloriente.com/articulo/gualaquiza-es-nuevo-pueblo-magico-de-ecuador/48398', 'El Oriente'],
+];
+---
+<Base titulo="Quiénes somos | BioShuar, cultura shuar en Gualaquiza" descripcion="Conoce a Doña Verónica Saant, fundadora de BioShuar, y a Don Tomás Unkuch: chicha, selva y cosmovisión shuar en Gualaquiza, Pueblo Mágico." migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Quiénes somos', ruta: '/quienes-somos/' }]}>
+  <Encabezado imagen="anfitriones" alt="Hombre y mujer shuar sentados en el bosque, con corona de plumas, karachi azul y collares de semillas" posicion="50% 12%" titulo="La cultura shuar, contada por quien la vive" color="azul">
+    <p class="entrada">BioShuar es un centro de conocimiento cultural y turístico en Bomboiza, Gualaquiza, dirigido por dos mujeres.</p>
+  </Encabezado>
+
+  <section class="ancho bloque dos">
+    <div>
+      <h2>Un puente entre quien llega y quien guarda la memoria</h2>
+      <div class="entrada" style="margin-top:1.4rem">
+        <p>Recibimos a viajeros, estudiantes y familias en el Centro Shuar Chumpias. Aquí la selva no es un decorado: es la huerta, la farmacia, la escuela y el lugar donde viven los relatos de nuestras abuelas y abuelos.</p>
+        <p>Trabajamos con reserva y en grupos, para que cada visita tenga tiempo de preguntar, probar y conversar.</p>
+      </div>
+      <p><a href="/quienes-son-los-shuar/">¿Quiénes son los shuar? Lee la guía completa</a></p>
+    </div>
+    <div class="duo"><span class="marco"><Image src={foto('sonrisa')} alt="Mujer shuar sonríe, vestida de rojo con pulseras tejidas de colores" widths={[360, 640, 900]} sizes="(max-width: 820px) 45vw, 280px" /></span><span class="marco"><Image src={foto('mira')} alt="Mujer shuar con vestido azul mira hacia arriba y sonríe" widths={[360, 640, 900]} sizes="(max-width: 820px) 45vw, 280px" /></span></div>
+  </section>
+
+  <section class="partido retrato lima" id="fundadores">
+    <div class="partido-texto">
+      <h2>Doña Verónica Saant</h2>
+      <p class="cargo">Fundadora de BioShuar</p>
+      <p class="entrada">En BioShuar la llamamos madre sabia. Lo que hoy compartimos en cada visita y en cada video empieza con lo que ella guarda: la cocina, la palabra y la memoria de su pueblo.</p>
+      <ul class="saberes desliza">
+        <li><Icono n="utensils" t={32} /><div><h3>El nijiamanch</h3><p>Prepara la chicha de yuca junto a María y muestra el proceso de principio a fin.</p></div></li>
+        <li><Icono n="message-circle" t={32} /><div><h3>Conversaciones con nuestra madre</h3><p>En la serie «Mamá Verónica» se sienta a conversar y compartir lo que sabe.</p></div></li>
+      </ul>
+    </div>
+    <div class="partido-foto con-vida"><Image src={foto('dona-veronica')} alt="Doña Verónica Saant sostiene una vasija de barro y ofrece un cuenco en el bosque" widths={[640, 960, 1600]} sizes="(max-width: 820px) 100vw, 50vw" style="object-position:50% 38%" /></div>
+  </section>
+
+  <section class="partido retrato invertido rojo">
+    <div class="partido-texto">
+      <h2>Don Tomás Unkuch</h2>
+      <p class="cargo">Compañero de vida de Doña Verónica</p>
+      <p class="entrada">Comparte la cosmovisión shuar: la selva, los sueños y el tabaco como camino para mirar hacia adentro.</p>
+      <ul class="saberes desliza">
+        <li><Icono n="trees" t={32} /><div><h3>La selva</h3><p>Explica sus principios fundamentales y su importancia para el pueblo shuar.</p></div></li>
+        <li><Icono n="moon-star" t={32} /><div><h3>Los sueños</h3><p>Tienen un lugar importante en la cosmovisión shuar.</p></div></li>
+        <li><Icono n="flame" t={32} /><div><h3>El tabaco, tsank</h3><p>Lo describe como el primer paso hacia el recogimiento interior.</p></div></li>
+      </ul>
+      <p class="fuente">Los sueños y el tabaco, según lo cita el estudio <cite>Cultura Shuar, caso de estudio Chumpias</cite>, Universidad Católica de Cuenca.</p>
+    </div>
+    <div class="partido-foto con-vida"><Image src={foto('guardian')} alt="Don Tomás Unkuch con corona de plumas y collares de semillas, junto a un árbol" widths={[640, 960, 1600]} sizes="(max-width: 820px) 100vw, 50vw" style="object-position:50% 18%" /></div>
+  </section>
+
+  <section class="ancho bloque" id="cosmovision">
+    <div class="cabeza"><h2>La selva está habitada</h2><p class="entrada">Así la entiende la cosmovisión shuar: cada lugar tiene un ser que enseña, cuida o da fuerza.</p></div>
+    <ul class="seres desliza">{seres.map(([i, n, l, d]) => <li><Icono n={i} t={44} /><h3>{n}</h3><div><b>{l}</b><p>{d}</p></div></li>)}</ul>
+    <div class="acciones"><a class="boton boton-linea" href="/quienes-son-los-shuar/"><Icono n="book-open" t={22} />Leer más sobre el pueblo shuar</a></div>
+  </section>
+
+  <section class="muro azul bloque">
+    <div class="ancho">
+      <div class="cabeza"><h2>Escúchalos en video</h2><p class="entrada">Toca una portada para verlo aquí mismo.</p></div>
+      <div class="voces"><Video id="7695929681735912722" titulo="Mamá Verónica, conversaciones con nuestra madre" vistas="35,4 mil" /><Video id="7665401744817507602" titulo="Principios fundamentales de la selva" vistas="56,9 mil" /><Video id="7687032817317891335" titulo="El nijiamanch, chicha de yuca" vistas="1,1 M" /></div>
+    </div>
+  </section>
+
+  <Valle>
+    <h2>Gualaquiza, Pueblo Mágico del Ecuador</h2>
+    <p class="entrada">Donde los Andes bajan a la Amazonía. BioShuar aportó a este reconocimiento con lo que mejor sabe hacer: abrir la cultura shuar a quien viene con respeto.</p>
+  </Valle>
+
+  <section class="ancho bloque">
+    <h2>Cómo llegamos hasta aquí</h2>
+    <ol class="hitos desliza">{hitos.map(([f, t, d, u, n]) => <li><span>{f}</span><div><h3>{t}</h3><p>{d}</p><p><a href={u} rel="noopener">Leer en {n}</a></p></div></li>)}</ol>
+  </section>
+
+  <section class="niebla bloque">
+    <div class="ancho">
+      <div class="cabeza"><h2>Conoce Gualaquiza antes de venir</h2><p class="entrada">Guías escritas desde aquí para armar tu viaje y entender mejor lo que vas a vivir.</p></div>
+      <div class="guias desliza">{guias.map((g) => <Guia g={g} />)}</div>
+      <p style="margin-top:2.2rem"><a href="/guias/">Ver todas las guías</a></p>
+    </div>
+  </section>
+
+  <section class="ancho bloque">
+    <h2>Te esperamos en Bomboiza</h2>
+    <div class="acciones"><a class="boton" href="/reservar/"><Icono n="calendar-check" t={22} />Reservar visita</a><a class="boton boton-linea" href="/como-llegar-a-gualaquiza/">Cómo llegar</a></div>
+  </section>
+</Base>

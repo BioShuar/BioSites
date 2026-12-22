@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"bioshuar","runtimeExecutable":"node","runtimeArgs":["scripts/servidor-local.mjs"],"port":4321}]}

@@ -1,0 +1,32 @@
+---
+// Adultos y niños por separado. Se usa en la reserva y en la solicitud académica.
+import Icono from './Icono.astro';
+interface Props { adultos?: number; notaAdultos?: string; notaNinos?: string; etiquetaNinos?: string; edades?: 'una' | 'rango' }
+const { adultos = 2, notaAdultos = '18 años o más', notaNinos = 'Menores de 18 años', etiquetaNinos = 'Niños', edades = 'una' } = Astro.props;
+const filas = [
+  { id: 'adultos', nombre: 'Adultos', nota: notaAdultos, icono: 'user-round', min: 1, valor: adultos, uno: 'adulto' },
+  { id: 'ninos', nombre: etiquetaNinos, nota: notaNinos, icono: 'baby', min: 0, valor: 0, uno: 'niño' },
+];
+---
+<div class="personas">
+  {filas.map((f) => (
+    <div class="persona">
+      <span class="persona-icono"><Icono n={f.icono} t={28} /></span>
+      <label for={f.id}>{f.nombre}<small>{f.nota}</small></label>
+      <div class="pasos">
+        <button type="button" data-paso="-1" data-de={f.id} aria-label={`Quitar ${f.uno}`}><Icono n="minus" t={20} /></button>
+        <input id={f.id} name={f.id} type="number" inputmode="numeric" min={f.min} max="200" value={f.valor} />
+        <button type="button" data-paso="1" data-de={f.id} aria-label={`Añadir ${f.uno}`}><Icono n="plus" t={20} /></button>
+      </div>
+      <p class="error" data-error={f.id} hidden></p>
+    </div>
+  ))}
+  <div class="edades" data-edades={edades} hidden>
+    <p class="etiqueta">{edades === 'una' ? '¿Qué edad tiene cada niño?' : '¿Qué edades tienen?'} <span class="opcional">(opcional)</span></p>
+    <p class="ayuda">Nos sirve para preparar el recorrido y la comida.</p>
+    <div class="edades-lista" data-lista-edades></div>
+    <input type="text" name="edades" maxlength="120" placeholder="Por ejemplo: de 12 a 15 años" aria-label="Edades de los niños" data-edades-texto />
+    <p class="error" data-error="edades" hidden></p>
+  </div>
+  <p class="personas-total" data-total-personas role="status"></p>
+</div>

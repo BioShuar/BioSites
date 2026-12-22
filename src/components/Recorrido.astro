@@ -1,0 +1,20 @@
+---
+// El Tour Tarimiat contado al bajar: las fotos cambian y el caracol ensarta un hilo de mullos.
+import { Image } from 'astro:assets';
+import caracol from '../assets/caracol.png';
+import { experiencias, foto } from '../data/sitio';
+const e = experiencias.find((x) => x.id === 'tarimiat')!;
+const momentos = e.momentos!;
+---
+<section class="recorrido oscuro" id="recorrido" aria-labelledby="rec-titulo">
+  <div class="rec-fotos" aria-hidden="true">
+    {momentos.map(([f, pos], i) => <figure class:list={{ activo: i === 0 }}><Image src={foto(f)} alt="" widths={[720, 1080, 1700]} sizes="(max-width: 900px) 100vw, 52vw" style={`object-position:${pos}`} /></figure>)}
+  </div>
+  <div class="rec-lado">
+    <div class="rec-hilo" aria-hidden="true"><svg></svg><Image src={caracol} alt="" width={64} class="rec-caracol" /></div>
+    <div class="rec-cab"><h2 id="rec-titulo">Así se vive el Tour Tarimiat</h2><p class="entrada">Baja y sigue el hilo: cinco momentos, unas cuatro horas.</p></div>
+    <ol class="rec-pasos">{e.programa.map(([t, d], i) => <li class:list={{ activo: i === 0 }}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <div class="rec-fin"><p><strong>${e.precio}</strong> por persona. El almuerzo está incluido.</p><div class="acciones"><a class="boton" href="/reservar/?experiencia=tarimiat">Reservar Tarimiat</a><a class="boton boton-linea" href={`/experiencias/${e.slug}/`}>Ver detalles</a></div></div>
+  </div>
+</section>
+<script src="../scripts/recorrido.js"></script>

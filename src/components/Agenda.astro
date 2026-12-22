@@ -1,0 +1,13 @@
+---
+// Próximas fechas de camping, publicadas desde el panel.
+import Icono from './Icono.astro';
+import { experiencias, wa } from '../data/sitio';
+const e = experiencias.find((x) => x.agenda)!;
+---
+<div class="agenda" data-fechas={e.id}>
+  <div data-agenda-lista aria-live="polite"><p>Buscando fechas…</p></div>
+  <template data-agenda-vacia>
+    <div class="sin-fecha"><Icono n="calendar-days" t={44} /><div><strong>Aún no hay una fecha abierta</strong><p>Escríbenos y te avisamos apenas se publique la próxima.</p></div><a class="boton wa" href={wa('Hola BioShuar, avísenme cuando abran la próxima fecha del camping cultural Kintia.')} data-evento="whatsapp" rel="noopener"><Icono n="whatsapp" t={22} />Avísenme por WhatsApp</a></div>
+  </template>
+</div>
+<script src="../scripts/agenda.js"></script>

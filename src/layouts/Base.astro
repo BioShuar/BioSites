@@ -1,0 +1,135 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/figtree';
+import '../styles/sitio.css';
+import logo from '../assets/logo.svg';
+import logoClaro from '../assets/logo-claro.svg';
+import Icono from '../components/Icono.astro';
+import { sitio, wa } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  imagen?: string;
+  tipo?: 'website' | 'article';
+  datos?: object[];
+  migas?: { nombre: string; ruta: string }[];
+  noindex?: boolean;
+  mensajeWa?: string;
+}
+const { titulo, descripcion, imagen = '/og.jpg', tipo = 'website', datos = [], migas = [], noindex = false, mensajeWa = 'Hola BioShuar, quiero información para visitarlos.' } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site).href;
+const grafo = [...datos];
+if (migas.length) {
+  grafo.push({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: migas.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.ruta, Astro.site).href })),
+  });
+}
+const menu = [
+  ['Inicio', '/', 'house'],
+  ['Tour Tarimiat', '/experiencias/tour-tarimiat/', 'footprints'],
+  ['Camping', '/experiencias/camping-cultural-kintia/', 'tent'],
+  ['Rutas académicas', '/experiencias/rutas-academicas/', 'graduation-cap'],
+  ['Quiénes somos', '/quienes-somos/', 'users'],
+  ['Reseñas', '/resenas/', 'star'],
+];
+const aqui = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonica} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content={tipo} />
+  <meta property="og:site_name" content="BioShuar" />
+  <meta property="og:locale" content="es_EC" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={canonica} />
+  <meta property="og:image" content={new URL(imagen, Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#8cc63f" />
+  <link rel="icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {grafo.map((g) => <script is:inline type="application/ld+json" set:html={JSON.stringify(g).replaceAll('<', '\\u003c')} />)}
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="ancho cabecera-fila">
+      <a href="/" class="logo" aria-label="BioShuar, inicio"><img src={logo.src} alt="" width="92" height="54" /></a>
+      <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="abrir"><Icono n="menu" /></span><span class="cerrar"><Icono n="x" /></span>Menú</button>
+      <nav id="menu" aria-label="Principal">
+        {menu.map(([n, r, i]) => <a href={r} aria-current={aqui === r ? 'page' : undefined}><Icono n={i} t={24} />{n}</a>)}
+        <a class="boton boton-chico" href="/reservar/"><Icono n="calendar-check" t={20} />Reservar visita</a>
+      </nav>
+    </div>
+  </header>
+  {migas.length > 1 && (
+    <nav class="ancho migas" aria-label="Ruta de navegación">
+      {migas.map((m, i) => i < migas.length - 1 ? <><a href={m.ruta}>{m.nombre}</a><span aria-hidden="true">/</span></> : <span aria-current="page">{m.nombre}</span>)}
+    </nav>
+  )}
+  <main id="contenido"><slot /></main>
+  <footer class="pie">
+    <div class="ancho pie-rejilla">
+      <div>
+        <img src={logoClaro.src} alt="BioShuar" width="140" height="82" loading="lazy" />
+        <p>{sitio.lema}. Centro Shuar Chumpias, parroquia Bomboiza, Gualaquiza, Morona Santiago, Ecuador.</p>
+        <div class="redes">
+          <a href={sitio.tiktok} data-evento="tiktok" rel="noopener" aria-label="TikTok de BioShuar"><Icono n="tiktok" t={22} /></a>
+          <a href={sitio.instagram} rel="noopener" aria-label="Instagram de BioShuar"><Icono n="instagram" t={22} /></a>
+          <a href={sitio.facebook} rel="noopener" aria-label="Facebook de BioShuar"><Icono n="facebook" t={22} /></a>
+          <a href={wa(mensajeWa)} data-evento="whatsapp" rel="noopener" aria-label="WhatsApp de BioShuar"><Icono n="whatsapp" t={22} /></a>
+        </div>
+      </div>
+      <div>
+        <h2>Visítanos</h2>
+        <ul>
+          <li><a href="/experiencias/">Experiencias y precios</a></li>
+          <li><a href="/reservar/">Reservar</a></li>
+          <li><a href="/quienes-somos/">Quiénes somos</a></li>
+          <li><a href="/como-llegar-a-gualaquiza/">Cómo llegar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Gualaquiza y los shuar</h2>
+        <ul>
+          <li><a href="/quienes-son-los-shuar/">¿Quiénes son los shuar?</a></li>
+          <li><a href="/que-hacer-en-gualaquiza/">Qué hacer en Gualaquiza</a></li>
+          <li><a href="/atractivos-turisticos-de-gualaquiza/">Atractivos turísticos</a></li>
+          <li><a href="/guias/">Todas las guías</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href={wa(mensajeWa)} data-evento="whatsapp" rel="noopener"><Icono n="whatsapp" t={20} />{sitio.telefonoVisible}</a></li>
+          <li><a href={sitio.mapa} rel="noopener"><Icono n="map-pin" t={20} />Abrir en Google Maps</a></li>
+          <li><a href="/resenas/"><Icono n="star" t={20} />Reseñas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ancho pie-legal">
+      <span>© {new Date().getFullYear()} BioShuar</span>
+      <a href="/privacidad/">Privacidad</a>
+      <span>Desarrollado en la Amazonía por <a href="https://kaarjoseph.netlify.app/" rel="noopener">KaarJoseph</a></span>
+    </div>
+  </footer>
+  <a class="wa-flotante" href={wa(mensajeWa)} data-evento="whatsapp" rel="noopener" aria-label="Escribir por WhatsApp"><Icono n="whatsapp" t={34} /></a>
+  <nav class="barra-movil" aria-label="Accesos rápidos">
+    <a href="/" aria-current={aqui === '/' ? 'page' : undefined}><Icono n="house" />Inicio</a>
+    <a href="/experiencias/" aria-current={aqui.startsWith('/experiencias/') ? 'page' : undefined}><Icono n="compass" />Tours</a>
+    <a class="principal" href="/reservar/"><Icono n="calendar-check" />Reservar</a>
+    <a class="verde" href={wa(mensajeWa)} data-evento="whatsapp" rel="noopener"><Icono n="whatsapp" />WhatsApp</a>
+  </nav>
+  <script src="../scripts/base.js"></script>
+</body>
+</html>

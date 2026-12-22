@@ -1,0 +1,9 @@
+---
+// Retratos con nombre. Quién fundó BioShuar se cuenta solo en Quiénes somos.
+import { Image } from 'astro:assets';
+import { foto } from '../data/sitio';
+---
+<div class="duo fundadores">
+  <figure><span class="marco"><Image src={foto('dona-veronica')} alt="Doña Verónica Saant sostiene una vasija de barro y ofrece un cuenco" widths={[360, 640, 900]} sizes="(max-width: 820px) 46vw, 290px" style="object-position:50% 40%" /></span><figcaption><b>Doña Verónica Saant</b></figcaption></figure>
+  <figure><span class="marco"><Image src={foto('guardian')} alt="Don Tomás Unkuch con corona de plumas, junto a un árbol" widths={[360, 640, 900]} sizes="(max-width: 820px) 46vw, 290px" style="object-position:50% 25%" /></span><figcaption><b>Don Tomás Unkuch</b></figcaption></figure>
+</div>

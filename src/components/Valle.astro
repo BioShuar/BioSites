@@ -1,0 +1,12 @@
+---
+// Vuelo sobre el valle. El video se carga al acercarse; con movimiento reducido o ahorro de datos queda la foto.
+import { Image } from 'astro:assets';
+import { foto } from '../data/sitio';
+---
+<section class="partido hoja">
+  <div class="partido-texto"><slot /></div>
+  <div class="partido-foto">
+    <Image src={foto('valle')} alt="Río y selva del valle de Gualaquiza vistos desde el aire" widths={[720, 1200, 1920]} sizes="(max-width: 820px) 100vw, 50vw" />
+    <video data-src="/video/valle.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
+</section>

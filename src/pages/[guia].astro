@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import { experiencias, foto, precio } from '../data/sitio';
+export async function getStaticPaths() {
+  const t = (await getCollection('guias')).sort((a, b) => a.data.orden - b.data.orden);
+  return t.map((g) => ({ params: { guia: g.id }, props: { g, otras: t.filter((x) => x.id !== g.id).slice(0, 5) } }));
+}
+const { g, otras } = Astro.props; const d = g.data;
+const { Content, headings } = await render(g);
+const e = experiencias.find((x) => x.id === d.experiencia)!;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const larga = (f: string) => new Date(`${f}T12:00:00Z`).toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' });
+const datos = [{ '@context': 'https://schema.org', '@type': 'Article', headline: d.titulo, description: d.descripcion, inLanguage: 'es-EC', mainEntityOfPage: url, image: new URL(foto(d.foto).src, Astro.site).href, datePublished: d.publicado, dateModified: d.actualizado, author: { '@type': 'Organization', name: 'BioShuar', url: Astro.site!.href }, publisher: { '@type': 'Organization', name: 'BioShuar', logo: { '@type': 'ImageObject', url: new URL('/icono-512.png', Astro.site).href } } }];
+---
+<Base titulo={d.tituloSeo} descripcion={d.descripcion} tipo="article" datos={datos} migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Guías', ruta: '/guias/' }, { nombre: d.titulo, ruta: `/${g.id}/` }]}>
+  <div class="ancho articulo-cab">
+    <h1>{d.titulo}</h1><p class="entrada">{d.resumen}</p>
+    <Image src={foto(d.foto)} alt={d.alt} widths={[640, 1160, 1800]} sizes="(max-width: 1160px) 95vw, 1160px" loading="eager" />
+  </div>
+  <div class="ancho articulo">
+    <article class="prosa">
+      <Content />
+      {d.video && <div class="video-solo"><Video id={d.video} titulo={d.titulo} imagen={d.foto} /></div>}
+      {d.preguntas.length > 0 && <><h2>Preguntas frecuentes</h2>{d.preguntas.map((x) => <details><summary>{x.p}</summary><p>{x.r}</p></details>)}</>}
+      <h2 style="font-size:1.3rem">Fuentes</h2>
+      <ul class="fuentes">{d.fuentes.map((f) => <li><a href={f.url} rel="noopener">{f.nombre}</a></li>)}</ul>
+      <p class="fuentes">Actualizado el {larga(d.actualizado)}.</p>
+    </article>
+    <aside class="lateral">
+      <h2>En esta guía</h2><ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      <div class="llamado"><h2>{e.nombre}</h2><p>{e.lema}. {precio(e.precio)}{e.precio != null && ' por persona'}.</p><a class="boton boton-chico" href={`/reservar/?experiencia=${e.id}`}>Reservar</a></div>
+      <h2 style="margin-top:2rem">Sigue leyendo</h2><ul>{otras.map((o) => <li><a href={`/${o.id}/`}>{o.data.titulo}</a></li>)}</ul>
+    </aside>
+  </div>
+</Base>

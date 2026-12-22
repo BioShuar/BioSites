@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Agenda from '../components/Agenda.astro';
+import Fundadores from '../components/Fundadores.astro';
+import Icono from '../components/Icono.astro';
+import Pasos from '../components/Pasos.astro';
+import Tour from '../components/Tour.astro';
+import Valle from '../components/Valle.astro';
+import Video from '../components/Video.astro';
+import { experiencias, foto, sitio, wa } from '../data/sitio';
+import { tiktok, videos } from '../data/videos';
+
+const datos = [{
+  '@context': 'https://schema.org', '@type': ['TouristAttraction', 'LocalBusiness'], '@id': new URL('/#bioshuar', Astro.site).href,
+  name: 'BioShuar', alternateName: 'Centro de Conocimiento Cultural y Turístico BioShuar', url: Astro.site!.href,
+  image: new URL('/og.jpg', Astro.site).href, logo: new URL('/icono-512.png', Astro.site).href, telephone: sitio.telefono, priceRange: '$15 - $40', currenciesAccepted: 'USD',
+  address: { '@type': 'PostalAddress', streetAddress: 'Centro Shuar Chumpias, parroquia Bomboiza', addressLocality: 'Gualaquiza', addressRegion: 'Morona Santiago', addressCountry: 'EC' },
+  openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '09:00', closes: '16:00' },
+  founder: { '@type': 'Person', name: 'Verónica Saant' }, hasMap: sitio.mapa, sameAs: [sitio.tiktok, sitio.instagram, sitio.facebook],
+}, { '@context': 'https://schema.org', '@type': 'WebSite', name: 'BioShuar', url: Astro.site!.href, inLanguage: 'es-EC' }];
+const tarimiat = experiencias.find((e) => e.id === 'tarimiat')!;
+const rapidos = [['wallet', '$15 por persona', 'Tour Tarimiat'], ['clock', '4 horas', 'Almuerzo incluido'], ['calendar-check', 'Con reserva', 'Al menos un día antes'], ['map-pin', 'Bomboiza', 'Gualaquiza, Ecuador']];
+const incluye = [['tent', 'Carpa'], ['utensils', 'Desayuno, almuerzo y merienda'], ['users', 'Guía local y shuar'], ['droplets', 'Baño en el río'], ['flame', 'Velada con mitos shuar'], ['camera', 'Fotografías']];
+const planes = [
+  ['drum', 'Vivir la cultura shuar', 'Tour Tarimiat en BioShuar, con almuerzo típico', '/experiencias/tour-tarimiat/'],
+  ['droplets', 'Bañarte en las cascadas del Wakis', 'A unos 7 minutos del centro', '/cascadas-en-gualaquiza/'],
+  ['waves', 'Hacer rafting en el río Cuyes', '8 km, unas 2 horas y guías certificados', '/que-hacer-en-gualaquiza/'],
+  ['footprints', 'Caminar a la cascada La Dolorosa', '35 minutos en vehículo y 25 a pie', '/cascadas-en-gualaquiza/'],
+  ['bird', 'Ver aves en el Jardín Botánico El Gato', 'A 10 minutos caminando del centro', '/atractivos-turisticos-de-gualaquiza/'],
+  ['bean', 'Seguir el cacao hasta el chocolate', 'En la Quinta Aureliana', '/atractivos-turisticos-de-gualaquiza/'],
+  ['wheat', 'Moler caña y probar la panela', 'En La Vieja Molienda, a 1,6 km', '/atractivos-turisticos-de-gualaquiza/'],
+  ['umbrella', 'Pasar la tarde en la playa de El Ideal', 'Playa de río, a 12 km', '/atractivos-turisticos-de-gualaquiza/'],
+];
+const lineas = [['leaf', 'Etnobotánica'], ['languages', 'Idioma shuar chicham'], ['moon-star', 'Cosmovisión'], ['users', 'Turismo comunitario']];
+---
+<Base titulo="BioShuar | Turismo cultural shuar en Gualaquiza, Ecuador" descripcion="Vive la cultura shuar en Gualaquiza, Pueblo Mágico: Tour Tarimiat con guías shuar, rutas académicas y camping cultural en la Amazonía de Ecuador." datos={datos}>
+  <section class="partido portada lima" id="inicio">
+    <div class="partido-texto">
+      <h1>Ven a vivir la cultura shuar</h1>
+      <p class="entrada">Te pintamos el rostro, caminamos el bosque, danzamos y comemos juntos. En Gualaquiza, Amazonía del Ecuador.</p>
+      <div class="acciones">
+        <a class="boton" href="/reservar/"><Icono n="calendar-check" t={22} />Reservar visita</a>
+        <a class="boton boton-blanco" href={wa('Hola BioShuar, quiero información para visitarlos.')} data-evento="whatsapp" rel="noopener"><Icono n="whatsapp" t={22} />Escríbenos</a>
+      </div>
+      <p class="seguidores"><Icono n="tiktok" t={24} />{tiktok.seguidores} personas nos siguen en TikTok</p>
+    </div>
+    <div class="portada-fotos">
+      <span><Image src={foto('sombrero')} alt="Mujer shuar con vestido azul y collares de colores sonríe mientras se acomoda el sombrero" widths={[420, 700, 1000, 1500]} sizes="(max-width: 820px) 54vw, 22vw" loading="eager" fetchpriority="high" style="object-position:46% 30%" /></span>
+      <figure><Image src={foto('dona-veronica')} alt="Doña Verónica Saant ofrece un cuenco en el bosque" widths={[360, 620, 900, 1300]} sizes="(max-width: 820px) 50vw, 18vw" loading="eager" style="object-position:50% 27%" /><figcaption>Doña Verónica Saant</figcaption></figure>
+      <figure><Image src={foto('guardian')} alt="Don Tomás Unkuch con corona de plumas y collares de semillas" widths={[360, 620, 900, 1300]} sizes="(max-width: 820px) 50vw, 18vw" loading="eager" style="object-position:52% 13%" /><figcaption>Don Tomás Unkuch</figcaption></figure>
+      <span><Image src={foto('sonrisa')} alt="Mujer shuar vestida de rojo sonríe con pulseras tejidas de colores" widths={[360, 620, 900, 1300]} sizes="(max-width: 820px) 50vw, 18vw" loading="eager" style="object-position:47% 25%" /></span>
+    </div>
+  </section>
+
+  <section class="datos" aria-label="Datos de la visita"><ul class="ancho">{rapidos.map(([i, t, d]) => <li><Icono n={i} t={34} /><span><b>{t}</b><small>{d}</small></span></li>)}</ul></section>
+
+  <section class="ancho bloque">
+    <div class="cabeza"><h2>Elige cómo quieres venir</h2><p class="entrada">Una visita de medio día, un fin de semana en la selva o una salida con tu universidad o colegio.</p></div>
+    <div class="tours desliza">{experiencias.map((e) => <Tour e={e} />)}</div>
+  </section>
+
+  <section class="niebla bloque" id="tarimiat">
+    <div class="ancho">
+      <div class="cabeza"><h2>Así es el Tour Tarimiat</h2><p class="entrada">Cinco momentos en unas cuatro horas. Todo se prepara para tu grupo, por eso se hace con reserva.</p></div>
+      <Pasos e={tarimiat} corto />
+      <div class="acciones" style="margin-top:2.4rem"><a class="boton" href="/reservar/?experiencia=tarimiat"><Icono n="calendar-check" t={22} />Reservar por $15</a><a class="boton boton-linea" href="/experiencias/tour-tarimiat/">Ver todo el tour</a></div>
+    </div>
+  </section>
+
+  <section class="muro azul bloque">
+    <div class="ancho cabeza">
+      <h2>Ya nos ves en TikTok. Ahora ven en persona</h2>
+      <div class="muro-botones"><button type="button" data-mover="-1" aria-controls="muro" aria-label="Videos anteriores"><Icono n="chevron-left" t={28} /></button><button type="button" data-mover="1" aria-controls="muro" aria-label="Más videos"><Icono n="chevron-right" t={28} /></button></div>
+    </div>
+    <div class="carrusel" id="muro">{videos.map((v) => <div><Video {...v} /></div>)}</div>
+    <div class="ancho muro-pie"><a class="boton boton-blanco" href={sitio.tiktok} data-evento="tiktok" rel="noopener"><Icono n="tiktok" t={20} />Seguir a @bio.shuar</a></div>
+  </section>
+
+  <section class="ancho bloque dos arriba" id="camping">
+    <div class="marco con-vida" style="aspect-ratio:4/5"><Image src={foto('rio')} alt="Mujer shuar vestida de rojo sobre las piedras de un río del bosque" widths={[480, 800, 1200]} sizes="(max-width: 820px) 92vw, 600px" style="object-position:50% 25%" /></div>
+    <div>
+      <h2>Camping: duerme en la selva</h2>
+      <p class="entrada" style="margin-top:1.2rem">Dos días y una noche con anfitriones shuar, por $40. No se hace todos los días: abrimos fechas con cupos limitados.</p>
+      <ul class="con-iconos">{incluye.map(([i, t]) => <li><Icono n={i} t={30} />{t}</li>)}</ul>
+      <div class="agenda"><h3>Próximas fechas</h3><Agenda /></div>
+      <p style="margin-top:1.4rem"><a class="enlace" href="/experiencias/camping-cultural-kintia/">Ver el programa del camping</a></p>
+    </div>
+  </section>
+
+  <section class="partido invertido rojo" id="academicas">
+    <div class="partido-texto">
+      <h2>El bosque también es un aula</h2>
+      <p class="entrada">Salidas de campo para universidades, institutos y colegios. Armamos el programa junto a la persona docente.</p>
+      <ul class="con-iconos">{lineas.map(([i, t]) => <li><Icono n={i} t={30} />{t}</li>)}</ul>
+      <div class="acciones"><a class="boton" href="/experiencias/rutas-academicas/#solicitud"><Icono n="graduation-cap" t={22} />Pedir una propuesta</a><a class="boton boton-linea" href="/experiencias/rutas-academicas/">Conocer las rutas</a></div>
+    </div>
+    <div class="partido-foto con-vida"><Image src={foto('academico')} alt="Estudiantes toman notas mientras una mujer shuar les explica una planta en el bosque" widths={[720, 1200, 1800]} sizes="(max-width: 820px) 100vw, 50vw" style="object-position:55% 50%" /></div>
+  </section>
+
+  <section class="ancho bloque dos">
+    <div>
+      <h2>Te lo cuenta quien lo vive</h2>
+      <p class="entrada" style="margin-top:1.2rem">En Bomboiza, Doña Verónica Saant y Don Tomás Unkuch comparten lo que saben de la chicha, las plantas y la selva, en la visita y también en nuestros videos.</p>
+      <div class="acciones"><a class="boton" href="/quienes-somos/">Conocer quiénes somos</a><a class="boton boton-linea" href="/quienes-son-los-shuar/">¿Quiénes son los shuar?</a></div>
+    </div>
+    <Fundadores />
+  </section>
+
+  <Valle>
+    <h2>Gualaquiza es Pueblo Mágico</h2>
+    <p class="entrada">El cantón recibió la declaratoria en diciembre de 2024, y BioShuar aportó desde el turismo cultural shuar. Quédate un día más: hay ríos, cascadas y miradores.</p>
+    <div class="acciones"><a class="boton boton-blanco" href="/como-llegar-a-gualaquiza/"><Icono n="map-pin" t={22} />Cómo llegar a Gualaquiza</a></div>
+  </Valle>
+
+  <section class="niebla bloque" id="gualaquiza">
+    <div class="ancho">
+      <div class="cabeza"><h2>Qué hacer en Gualaquiza</h2><p class="entrada">Ocho planes para completar tu visita. En las guías tienes distancias, itinerarios y consejos.</p></div>
+      <ul class="planes desliza">{planes.map(([i, t, d, r]) => <li><a href={r}><span class="persona-icono"><Icono n={i} t={28} /></span><span><b>{t}</b><small>{d}</small></span><Icono n="chevron-right" t={22} /></a></li>)}</ul>
+      <div class="acciones" style="margin-top:2.2rem"><a class="boton" href="/que-hacer-en-gualaquiza/"><Icono n="route" t={22} />Itinerarios de 1, 2 y 3 días</a><a class="boton boton-linea" href="/atractivos-turisticos-de-gualaquiza/">Todos los atractivos</a><a class="boton boton-linea" href="/comida-tipica-shuar/">Comida típica shuar</a></div>
+    </div>
+  </section>
+
+  <section class="ancho bloque dos arriba" id="contacto">
+    <div>
+      <h2>¿Cuándo vienes?</h2>
+      <ul class="contacto">
+        <li><Icono n="map-pin" t={30} /><span><b>Centro Shuar Chumpias</b>Parroquia Bomboiza, Gualaquiza, Morona Santiago. <a href={sitio.mapa} rel="noopener">Abrir en Google Maps</a></span></li>
+        <li><Icono n="clock" t={30} /><span><b>Todos los días, de 9:00 a 16:00</b>Con reserva previa</span></li>
+        <li><Icono n="whatsapp" t={30} /><span><b>{sitio.telefonoVisible}</b><a href={wa('Hola BioShuar, quiero información para visitarlos.')} data-evento="whatsapp" rel="noopener">Escribir por WhatsApp</a></span></li>
+      </ul>
+      <div class="acciones"><a class="boton" href="/reservar/"><Icono n="calendar-check" t={22} />Reservar visita</a><a class="boton boton-linea" href="/como-llegar-a-gualaquiza/">Cómo llegar</a></div>
+    </div>
+    <div class="caja-form"><Icono n="star" t={40} /><h2 style="margin:.8rem 0 .6rem">¿Ya nos visitaste?</h2><p class="entrada">Cuéntale a la próxima persona cómo fue. Tu reseña nos ayuda a mejorar cada recorrido.</p><div class="acciones"><a class="boton boton-linea" href="/resenas/">Leer y dejar reseñas</a></div></div>
+  </section>
+</Base>

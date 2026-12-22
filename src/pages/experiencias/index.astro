@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import Icono from '../../components/Icono.astro';
+import Base from '../../layouts/Base.astro';
+import { experiencias, foto, precio } from '../../data/sitio';
+const ver: Record<string, string> = { tarimiat: 'Ver el tour', kintia: 'Ver fechas', academica: 'Pedir una propuesta' };
+---
+<Base titulo="Tours en Gualaquiza con guías shuar y precios | BioShuar" descripcion="Tour Tarimiat, camping cultural con agenda y rutas académicas en Gualaquiza, Morona Santiago. Precios por persona, qué incluye cada uno y reservas." migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Experiencias', ruta: '/experiencias/' }]}>
+  <div class="ancho" style="padding-block:.6rem 6rem">
+    <div class="cabeza"><h1>Experiencias en Gualaquiza</h1><p class="entrada">Todas se hacen con reserva previa y con guía local o shuar. Los precios son por persona, en dólares.</p></div>
+    <div class="filas-exp">
+      {experiencias.map((e) => <article class="fila-exp">
+        <a class="marco" href={`/experiencias/${e.slug}/`} tabindex="-1" aria-hidden="true" style={`view-transition-name:foto-${e.id}`}><Image src={foto(e.foto)} alt="" widths={[640, 1000, 1500]} sizes="(max-width: 820px) 92vw, 640px" style={`object-position:${e.posicion}`} /></a>
+        <div><h2>{e.nombre}</h2><p class="entrada">{e.intro}</p><ul class="tour-datos"><li><Icono n="wallet" t={22} />{e.precio == null ? 'Precio según el grupo' : `${precio(e.precio)} por persona`}</li><li><Icono n="clock" t={22} />{e.duracion}</li><li><Icono n="calendar-check" t={22} />{e.cuando}</li></ul><a class="boton" href={`/experiencias/${e.slug}/`}>{ver[e.id]}</a></div>
+      </article>)}
+    </div>
+  </div>
+</Base>

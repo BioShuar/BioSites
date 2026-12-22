@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Guia from '../components/Guia.astro';
+const guias = (await getCollection('guias')).sort((a, b) => a.data.orden - b.data.orden);
+---
+<Base titulo="Guías de Gualaquiza y la cultura shuar | BioShuar" descripcion="Guías para conocer al pueblo shuar y planificar tu viaje a Gualaquiza: atractivos, cascadas, comida típica, cómo llegar y qué hacer." migas={[{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Guías', ruta: '/guias/' }]}>
+  <div class="ancho" style="padding-block:.6rem 5rem"><div class="cabeza"><h1>Guías para viajar y aprender</h1></div><div class="guias">{guias.map((g) => <Guia g={g} />)}</div></div>
+</Base>
