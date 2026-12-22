@@ -4,7 +4,7 @@ import { PGlite } from '@electric-sql/pglite';
 
 export async function crearBaseLocal(carpeta) {
   const pg = new PGlite(carpeta);
-  const dir = new URL('../netlify/database/migrations/', import.meta.url);
+  const dir = new URL('./migraciones/', import.meta.url);
   await pg.exec('CREATE TABLE IF NOT EXISTS _migraciones (nombre TEXT PRIMARY KEY)');
   for (const n of (await readdir(dir)).filter((x) => x.endsWith('.sql')).sort()) {
     const { rows } = await pg.query('SELECT 1 FROM _migraciones WHERE nombre=$1', [n]);

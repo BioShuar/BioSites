@@ -4,7 +4,7 @@ Sitio público, reservas y panel del Centro de Conocimiento Cultural y Turístic
 
 - **Público**: Astro, páginas estáticas en `src/pages` y guías en `src/content/guias`.
 - **API**: una función de Netlify (`netlify/functions/api.mjs`), con la lógica en `servidor/`.
-- **Datos**: Postgres. Netlify Database en producción y PGlite en local.
+- **Datos**: Postgres. Neon en producción (`DATABASE_URL`) y PGlite en local.
 
 ## Trabajar en local
 
@@ -19,12 +19,13 @@ Abre http://localhost:4321. Las credenciales locales del panel están en `.env` 
 
 ## Publicar en Netlify
 
-1. En *Project configuration > Environment variables* crea `SESSION_SECRET`, `ADMIN_CORREO` y `ADMIN_CLAVE` (mínimo 12 caracteres). Mira `.env.example`.
-2. Sube la rama. Al desplegar, Netlify crea la base y aplica `netlify/database/migrations`.
-3. Entra a `/login` con esas credenciales y crea las cuentas del equipo en *Ajustes*.
-4. Cambia tu clave en *Ajustes* y borra `ADMIN_CLAVE` de Netlify.
+1. Crea un proyecto en [Neon](https://neon.com) y copia su cadena de conexión (*Connect*, con *Connection pooling* activado).
+2. En Netlify, *Project configuration > Environment variables*, crea `DATABASE_URL` con esa cadena, `SESSION_SECRET`, `ADMIN_CORREO` y `ADMIN_CLAVE` (mínimo 12 caracteres). Mira `.env.example`.
+3. Despliega. `scripts/migrar.mjs` crea las tablas de `servidor/migraciones` antes de construir el sitio.
+4. Entra a `/login` con esas credenciales y crea las cuentas del equipo en *Ajustes*.
+5. Cambia tu clave en *Ajustes* y borra `ADMIN_CLAVE` de Netlify.
 
-Netlify Database solo existe en los planes por créditos y consume créditos mientras está activa. Si tu cuenta tiene un plan antiguo o el consumo sube, crea un Postgres en Neon o Supabase, aplica el SQL de `netlify/database/migrations` y pon su URL en `DATABASE_URL`. El código es el mismo.
+Sin `DATABASE_URL` el sitio se publica igual, pero las reservas, las reseñas y el panel no funcionan.
 
 ## Cambios frecuentes
 

@@ -16,8 +16,8 @@
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/gabarito": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
-    "@netlify/database": "^2.0.6",
-    "astro": "^6.4.8"
+    "astro": "^6.4.8",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.2.17",
